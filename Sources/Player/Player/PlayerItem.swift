@@ -138,6 +138,23 @@ public extension PlayerItem {
         self.init(assetProviderType: URLEmptyAssetProvider.self, input: .init(url: url, metadata: metadata), trackerAdapters: trackerAdapters)
     }
 
+    /// 创建带 HTTP 请求头的媒体项；不修改播放器的全局请求配置。
+    /// - Parameters:
+    ///   - url: 媒体地址。
+    ///   - headers: 当前媒体的请求头，空字典沿用默认加载路径。
+    ///   - metadata: 当前媒体展示信息。
+    ///   - trackerAdapters: 当前媒体使用的播放追踪适配器。
+    static func simple(
+        url: URL,
+        headers: [String: String],
+        metadata: PlayerMetadata = .empty,
+        trackerAdapters: [TrackerAdapter<PlayerMetadata>] = []
+    ) -> Self {
+        // 保留原有空配置的行为，仅为有请求头的媒体建立自带配置的资源。
+        if headers.isEmpty { return simple(url: url, metadata: metadata, trackerAdapters: trackerAdapters) }
+        return self.init(asset: .simple(url: url, headers: headers), metadata: metadata, trackerAdapters: trackerAdapters)
+    }
+
     /// Returns a custom URL-based player item.
     ///
     /// - Parameters:

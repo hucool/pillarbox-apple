@@ -27,6 +27,15 @@ public struct Asset {
         .init(resource: .simple(url: url), configuration: configuration)
     }
 
+    /// 创建带 HTTP 请求头的媒体资源；请求头仅属于当前媒体项，空字典保持默认行为。
+    /// - Parameters:
+    ///   - url: 媒体地址。
+    ///   - headers: 传给 AVURLAsset 的请求头，例如 Referer。
+    ///   - configuration: 当前资源的播放配置。
+    public static func simple(url: URL, headers: [String: String], configuration: PlaybackConfiguration = .default) -> Self {
+        .init(resource: .simple(url: url, headers: headers), configuration: configuration)
+    }
+
     /// Returns an asset loaded with custom resource loading.
     ///
     /// - Parameters:
